@@ -1,0 +1,7 @@
+*.scan.json
+*_unknown.json
+new_unknowns.json
+extracted_unknown.json
+settings_*.json
+效果截图-主页.png
+效果截图-设置.png
