@@ -88,6 +88,29 @@ GitHub Copilot 中文版/
 - 调试端口 9222 仅供本机访问;如与其他调试器冲突,可自行改端口(需同步改启动器与 `inject.js`);
 - 汉化是运行时注入,关闭注入器或刷新页面后恢复英文(重新打开启动器即恢复中文)。
 
+## 常见问题
+
+### 在应用里添加 GitHub 仓库时提示网络错误 / 搜不到仓库
+
+如果本机使用系统代理(例如 Clash、v2rayN 等),启动器会自动读取 Windows 的系统代理设置,并在启动 GitHub Copilot 前设置 `HTTP_PROXY` / `HTTPS_PROXY`,让应用的 API 请求和 git 克隆都走代理。
+
+- 如果你使用的是非系统代理,或宿主机的 hosts 把 `github.com` 指向了 `127.0.0.1`,请在启动器里手动设置代理环境变量,例如:
+
+  ```bat
+  set "HTTPS_PROXY=http://127.0.0.1:10800"
+  set "HTTP_PROXY=http://127.0.0.1:10800"
+  ```
+
+- 也可以在系统 git 中为 github.com 配置代理:
+
+  ```sh
+  git config --global http.https://github.com.proxy http://127.0.0.1:10800
+  ```
+
+### 输入完整 GitHub 网址搜不到仓库
+
+「添加 GitHub 仓库」的搜索框接受 `owner/repo` 形式(例如 `octocat/Hello-World`),不接受完整网址 `https://github.com/owner/repo`。粘贴完整网址时请手动删掉 `https://github.com/` 前缀。
+
 ## 免责声明
 
 本项目是**非官方**社区汉化,与 GitHub 公司无关。仅供学习交流使用,请遵守 GitHub Copilot 服务条款。

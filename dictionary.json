@@ -1351,7 +1351,13 @@
     "Copy widget creation logs": "复制小组件创建日志",
     "Dashboards is not available.": "仪表板不可用。",
     "This computer": "此计算机",
-    "Create new repository": "创建新仓库"
+    "Create new repository": "创建新仓库",
+    "Authored by me": "我创建的",
+    "Assigned to me": "指派给我的",
+    "Involves me": "与我相关的",
+    "Review requests": "审查请求",
+    "Nothing here": "这里暂无内容",
+    "No installed extensions found": "未找到已安装的扩展"
   },
   "textPatterns": [
     [
@@ -1627,6 +1633,16 @@
     [
       "^\\(resets in (\\d+)d\\)?$",
       "（$1 天后重置）",
+      ""
+    ],
+    [
+      "^(\\d+) results? found$",
+      "找到 $1 个结果",
+      ""
+    ],
+    [
+      "^No items match \"(.+)\"\\.$",
+      "没有与「$1」匹配的条目。",
       ""
     ]
   ],

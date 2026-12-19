@@ -24,6 +24,17 @@ if not defined NODE_CMD (
   exit /b 1
 )
 
+rem Pass the Windows system proxy to GitHub Copilot, so its API and git requests can reach GitHub.
+set "PROXY_ENABLE="
+set "PROXY_SERVER="
+for /f "tokens=3" %%A in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings" /v ProxyEnable 2^>nul ^| findstr /i "ProxyEnable"') do set "PROXY_ENABLE=%%A"
+for /f "tokens=2,*" %%A in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings" /v ProxyServer 2^>nul ^| findstr /i "ProxyServer"') do set "PROXY_SERVER=%%B"
+if /i "%PROXY_ENABLE%"=="0x1" if defined PROXY_SERVER (
+  if not defined HTTP_PROXY set "HTTP_PROXY=http://%PROXY_SERVER%"
+  if not defined HTTPS_PROXY set "HTTPS_PROXY=http://%PROXY_SERVER%"
+  if not defined NO_PROXY set "NO_PROXY=localhost,127.0.0.1,::1"
+)
+
 set WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222 --lang=zh-CN
 start "" "%APP%"
 "%NODE_CMD%" "%~dp0inject.js"
